@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Trainer Dashboard</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to right, #c6ffdd, #fbd786, #f7797d);
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .banner {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .section {
+            background-color: #fff;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .section img.icon {
+            width: 40px;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .section h2 {
+            margin-bottom: 20px;
+            color: #e67e22;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            background-color: #e67e22;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #d35400;
+        }
+
+        .logout-button {
+            background-color: #c0392b;
+        }
+
+        .logout-button:hover {
+            background-color: #922b21;
+        }
+
+        #bmi_result {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        a button {
+            width: auto;
+            padding: 10px 20px;
+        }
+
+        .flash-message {
+            background-color: #dff0d8;
+            padding: 15px;
+            border-radius: 8px;
+            color: #3c763d;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 10px;
+            }
+            .section {
+                padding: 20px;
+            }
+        }
+        table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+    </style>
+    <script>
+        function calculateBMI() {
+            const weight = parseFloat(document.getElementById('bmi_weight').value);
+            const height = parseFloat(document.getElementById('bmi_height').value);
+
+            if (weight > 0 && height > 0) {
+                const bmi = weight / ((height / 100) ** 2);
+                document.getElementById('bmi_result').innerText = "Calculated BMI: " + bmi.toFixed(2);
+            } else {
+                document.getElementById('bmi_result').innerText = "Please enter valid height and weight!";
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header Banner -->
+        <img src="https://cdn.pixabay.com/photo/2016/03/09/09/30/sport-1244923_1280.jpg" alt="Fitness Banner" class="banner">
+
+        <h1>Welcome Trainer, {{ trainer['Name'] }}</h1>
+
+        <!-- Flash Message -->
+        {% if message %}
+        <div class="flash-message">
+            {{ message }}
+        </div>
+        {% endif %}
+
+        <!-- Quick Stats Section -->
+        <div class="stats-section section">
+            <h2>Quick Stats</h2>
+            <table>
+                <tr>
+                    <th>Total Users Trained</th>
+                    <td>{{ total_users_trained }}</td>
+                </tr>
+                <tr>
+                    <th>Today's Workouts Logged</th>
+                    <td>{{ todays_workouts }}</td>
+                </tr>
+                <tr>
+                    <th>Avg Sleep (7 days)</th>
+                    <td>{{ avg_sleep }} hrs</td>
+                </tr>
+            </table>
+        </div>
+        
+
+        <!-- User Lookup -->
+        <div class="section">
+            <img src="https://cdn-icons-png.flaticon.com/512/1077/1077012.png" class="icon" alt="User Icon">
+            <h2>View User Data</h2>
+            <form method="GET" action="/view_user_data">
+                <input name="user_id" placeholder="Enter User ID" required>
+                <button type="submit">Fetch User Data</button>
+            </form>
+        </div>
+
+        <!-- Workout Section -->
+        <div class="section">
+            <img src="https://png.pngtree.com/png-vector/20230407/ourmid/pngtree-workout-line-icon-vector-png-image_6680960.png" class="icon" alt="Workout Icon">
+            <h2>Add Workout for a User</h2>
+<form action="/add_workout" method="POST">
+    <label for="user_id">Select User:</label>
+    <select name="user_id" id="user_id" required>
+        {% for user in users %}
+            <option value="{{ user.UserID }}">{{ user.Name }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="exercise_type">Exercise Type:</label>
+    <input type="text" name="exercise_type" id="exercise_type" placeholder="e.g., Running" required>
+
+    <label for="duration">Duration (mins):</label>
+    <input type="number" name="duration" id="duration" required>
+
+    <label for="calories_burned">Calories Burned:</label>
+    <input type="number" name="calories_burned" id="calories_burned" required>
+
+    <button type="submit">Add Workout</button>
+</form>
+</div>
+
+        <!-- Health Metrics Section -->
+        <div class="section">
+            <img src="https://icons.veryicon.com/png/o/business/circular-multi-color-function-icon/health-health.png" class="icon" alt="Health Icon">
+            <h2>Add Health Metrics for a User</h2>
+<form action="/add_health" method="POST">
+    <label for="user_id">Select User:</label>
+    <select name="user_id" id="user_id" required>
+        {% for user in users %}
+            <option value="{{ user.UserID }}">{{ user.Name }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="steps">Steps Count:</label>
+    <input type="number" name="steps" id="steps" required>
+
+    <label for="heart_rate">Heart Rate (bpm):</label>
+    <input type="number" name="heart_rate" id="heart_rate" required>
+
+    <label for="sleep_hours">Sleep Hours:</label>
+    <input type="number" step="0.1" name="sleep_hours" id="sleep_hours" required>
+
+    <label for="bmi">BMI:</label>
+    <input type="number" step="0.1" name="bmi" id="bmi" required>
+
+    <button type="submit">Add Health Metric</button>
+</form>
+        </div>
+
+        <!-- Diet Log Section -->
+        <div class="section">
+            <img src="https://cdn-icons-png.flaticon.com/512/6774/6774898.png" class="icon" alt="Diet Icon">
+            <h2>Add Diet for a User</h2>
+<form action="/add_diet" method="POST">
+    <label for="user_id">Select User:</label>
+    <select name="user_id" id="user_id" required>
+        {% for user in users %}
+            <option value="{{ user.UserID }}">{{ user.Name }}</option>
+        {% endfor %}
+    </select>
+
+    <label for="food_item">Food Item:</label>
+    <input type="text" name="food_item" id="food_item" required>
+
+    <label for="calories_consumed">Calories Consumed:</label>
+    <input type="number" name="calories_consumed" id="calories_consumed" required>
+
+    <button type="submit">Add Diet</button>
+</form>
+
+        </div>
+
+        <!-- BMI Calculator -->
+        <div class="section">
+            <img src="https://cdn-icons-png.flaticon.com/512/10476/10476452.png" class="icon" alt="BMI Icon">
+            <h2>BMI Calculator</h2>
+            <input type="number" id="bmi_weight" placeholder="Weight (kg)" required>
+            <input type="number" id="bmi_height" placeholder="Height (cm)" required>
+            <button type="button" onclick="calculateBMI()">Calculate BMI</button>
+            <p id="bmi_result"></p>
+        </div>
+
+        <!-- Trainer Notes -->
+        <div class="section">
+            <h2>Trainer Notes</h2>
+            <textarea rows="4" placeholder="Write your notes here... (not saved)"></textarea>
+        </div>
+
+        <!-- View Diet Plans -->
+        <div class="section" style="text-align: center;">
+            <a href="/diet_plans">
+                <button type="button">View Diet Plans</button>
+            </a>
+        </div>
+
+        <!-- Link to Admin Dashboard -->
+        <div class="section" style="text-align: center;">
+            <a href="/admin_dashboard">
+                <button type="button">Go to Admin Dashboard</button>
+            </a>
+        </div>
+
+        <!-- Logout -->
+        <div class="section" style="text-align: center;">
+            <form action="/login" method="post">
+                <button type="submit" class="logout-button">Logout</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

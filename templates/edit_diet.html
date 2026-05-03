@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Diet Entry</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f2f4f8;
+            padding: 40px;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        input, label {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+        }
+        input[type="submit"] {
+            background-color: #28a745;
+            border: none;
+            color: white;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        a {
+            display: inline-block;
+            margin-top: 10px;
+            text-decoration: none;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Edit Diet Entry</h2>
+        <form method="POST">
+            <label>Food Item:</label>
+            <input type="text" name="food_item" value="{{ diet['FoodItem'] }}" required>
+
+            <label>Calories Consumed:</label>
+            <input type="number" name="calories" value="{{ diet['CaloriesConsumed'] }}" required>
+
+            <label>Date:</label>
+            <input type="date" name="date" value="{{ diet['Date'] }}" required>
+
+            <input type="submit" value="Update Diet">
+        </form>
+        <a href="{{ url_for('trainer_dashboard') }}">← Back to Dashboard</a>
+    </div>
+</body>
+</html>

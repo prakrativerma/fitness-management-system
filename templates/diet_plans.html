@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Diet Plans</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to right, #fbd3e9, #bb377d);
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .banner-img {
+            display: block;
+            margin: 0 auto 30px;
+            border-radius: 15px;
+            max-width: 100%;
+            height: auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .section {
+            background: #ffffff;
+            padding: 30px;
+            margin: auto;
+            max-width: 800px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        label {
+            font-weight: bold;
+            color: #444;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        h2 {
+            margin-top: 30px;
+            color: #e74c3c;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 5px;
+        }
+
+        ul {
+            list-style-type: square;
+            margin-left: 20px;
+            color: #333;
+        }
+
+        li {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        li img {
+            display: block;
+            margin-top: 10px;
+            border-radius: 10px;
+            width: 200px;
+            height: auto;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 30px auto 0;
+            padding: 10px 20px;
+            background-color: #2c3e50;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            text-align: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .back-link:hover {
+            background-color: #1a252f;
+        }
+
+        @media (max-width: 600px) {
+            .section {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            select {
+                font-size: 14px;
+            }
+
+            li img {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Hello Trainer {{ trainer_name }}, Explore Diet Plans</h1>
+    <img src="https://www.revivephysicalhealth.com/images/inner-banner/revive-diet2.jpg" alt="Diet Banner" class="banner-img">
+
+    <div class="section">
+        <form method="GET" action="/diet_plans">
+            <label for="goal">Select a Goal:</label>
+            <select name="goal" id="goal" onchange="this.form.submit()">
+                <option value="weight_loss" {% if goal == 'weight_loss' %}selected{% endif %}>Weight Loss</option>
+                <option value="muscle_gain" {% if goal == 'muscle_gain' %}selected{% endif %}>Muscle Gain</option>
+                <option value="maintenance" {% if goal == 'maintenance' %}selected{% endif %}>Maintenance</option>
+            </select>
+        </form>
+
+        {% if goal == 'weight_loss' %}
+            <h2>Weight Loss Plan</h2>
+            <ul>
+                <li>
+                    <strong>Breakfast:</strong> Oats with fruits and nuts (300 kcal)
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaVBAU0tgAuloXzviF1mKPbdoguf9ZcyuizA&s" alt="Oats with Fruits">
+                </li>
+                <li>
+                    <strong>Lunch:</strong> Grilled chicken + mixed greens (400 kcal)
+                    <img src="https://pavaotogo.com/wp-content/uploads/2022/06/J17-Pavao-Grilled-Chicken-Breast.jpg">
+                </li>
+                <li>
+                    <strong>Dinner:</strong> Vegetable soup + whole grain toast (350 kcal)
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWv7Mczbl7lKYnGHJcecNFoPlOnTthBz6DgQ&s" alt="Vegetable Soup">
+                </li>
+            </ul>
+        {% elif goal == 'muscle_gain' %}
+            <h2>Muscle Gain Plan</h2>
+            <ul>
+                <li>
+                    <strong>Breakfast:</strong> Eggs + toast + protein shake (500 kcal)
+                    <img src="https://www.muskokamornings.ca/wp-content/uploads/2022/04/Scrambled_Eggs_3299-1.jpg" alt="Eggs and Protein Shake">
+                </li>
+                <li>
+                    <strong>Lunch:</strong> Brown rice + chicken + beans (600 kcal)
+                    <img src="https://www.tasteofhome.com/wp-content/uploads/2018/01/Black-Bean-Chicken-with-Rice_EXPS_TOHAS22_47046_GNS_03_23_6b-a.jpg" alt="Brown Rice and Chicken">
+                </li>
+                <li>
+                    <strong>Dinner:</strong> Paneer tikka + roti + salad (550 kcal)
+                    <img src="https://gayathriscookspot.com/wp-content/uploads/2014/04/DSC_00273.jpg" alt="Paneer Tikka">
+                </li>
+            </ul>
+        {% elif goal == 'maintenance' %}
+            <h2>Maintenance Plan</h2>
+            <ul>
+                <li>
+                    <strong>Breakfast:</strong> Upma with veggies (350 kcal)
+                    <img src="https://d1uz88p17r663j.cloudfront.net/original/ba32df908435796279e3d79f0d5fbdc1_Rava_Upma_-_Twist.jpg" alt="Upma">
+                </li>
+                <li>
+                    <strong>Lunch:</strong> Dal + rice + salad (450 kcal)
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqRVjtTNYbwFLU9SAA5qxGkqY48eMQOgtb7g&s" alt="Dal Rice Salad">
+                </li>
+                <li>
+                    <strong>Dinner:</strong> Chapati + sabzi + curd (400 kcal)
+                    <img src="https://foodtrails25.com/wp-content/uploads/2023/07/Dahi-turai-ki-sabji.jpg" alt="Chapati Sabzi">
+                </li>
+            </ul>
+        {% endif %}
+    </div>
+
+    <div style="text-align: center;">
+        <a href="/dashboard" class="back-link">&larr; Back to Dashboard</a>
+    </div>
+</body>
+</html>

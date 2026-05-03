@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Health Metric</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #eef3f8;
+            margin: 0;
+            padding: 20px;
+        }
+        .form-container {
+            max-width: 550px;
+            margin: 40px auto;
+            background-color: #fff;
+            padding: 35px 30px;
+            border-radius: 15px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #34495e;
+        }
+        input[type="number"],
+        input[type="date"] {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #007bff;
+            color: #fff;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        a.back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #007bff;
+            font-weight: 500;
+        }
+        a.back-link:hover {
+            text-decoration: underline;
+        }
+        .alert {
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        @media (max-width: 600px) {
+            .form-container {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Edit Health Metric</h2>
+
+        <!-- Optional Alert -->
+        {% if message %}
+            <div class="alert {{ 'alert-success' if success else 'alert-error' }}">
+                {{ message }}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            <label for="steps">Steps Count:</label>
+            <input type="number" name="steps" id="steps" value="{{ health.StepsCount }}" required>
+
+            <label for="heart_rate">Heart Rate:</label>
+            <input type="number" name="heart_rate" id="heart_rate" value="{{ health.HeartRate }}" required>
+
+            <label for="sleep_hours">Sleep Hours:</label>
+            <input type="number" step="0.1" name="sleep_hours" id="sleep_hours" value="{{ health.SleepHours }}" required>
+
+            <label for="bmi">BMI:</label>
+            <input type="number" step="0.1" name="bmi" id="bmi" value="{{ health.BMI }}" required>
+
+            <label for="date">Date:</label>
+            <input type="date" name="date" id="date" value="{{ health.Date }}" required>
+
+            <button type="submit">Update Health Metric</button>
+        </form>
+
+        <a href="{{ url_for('trainer_dashboard') }}" class="back-link">← Back to Dashboard</a>
+    </div>
+</body>
+</html>
